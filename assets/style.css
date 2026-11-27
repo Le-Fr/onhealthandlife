@@ -15,7 +15,8 @@ a{color:var(--accent)}
 .summary{margin:0;color:var(--muted)}
 .post-date{color:var(--muted);font-size:.85rem;margin:0;text-transform:uppercase;letter-spacing:.05em}
 .post-title{font-family:Fraunces,Georgia,serif;font-size:2.2rem;line-height:1.2;margin:.3rem 0 1.2rem}
-.post-cover{width:100%;border-radius:14px;margin-bottom:1.5rem}
+.post-cover{margin:0 0 1.5rem}.post-cover img{width:100%;border-radius:14px;display:block}
+figure{margin:1.8rem 0}figure img{max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto}figcaption{color:var(--muted);font-size:.88rem;text-align:center;margin-top:.5rem}
 .post-body img{max-width:100%;height:auto;border-radius:10px;display:block;margin:1.5rem auto}
 .post-body p{margin:0 0 1.2rem}
 .back{margin-top:3rem}

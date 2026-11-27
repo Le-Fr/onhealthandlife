@@ -4,6 +4,7 @@ url: "https://onhealthandlife.com"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
 timezone: America/Chicago
+future: true
 markdown: kramdown
 kramdown:
   input: GFM
@@ -12,3 +13,4 @@ plugins:
   - jekyll-seo-tag
 exclude:
   - README.md
+  - scripts/
