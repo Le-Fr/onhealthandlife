@@ -1,0 +1,14 @@
+title: On Health and Life
+description: Thoughts, stories and photos about health and life.
+url: "https://onhealthandlife.com"
+baseurl: ""
+permalink: /:year/:month/:day/:title/
+timezone: America/Chicago
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md

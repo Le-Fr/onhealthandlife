@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% if site.posts.size == 0 %}
+<p class="empty">The first post is coming soon.</p>
+{% endif %}
+<ul class="post-list">
+{% for post in site.posts %}
+  <li class="post-card">
+    <a href="{{ post.url | relative_url }}">
+      {% if post.thumb %}<img class="thumb" src="{{ post.thumb }}" alt="" loading="lazy">{% endif %}
+      <div class="card-text">
+        <p class="post-date">{{ post.date | date: '%B %-d, %Y' }}</p>
+        <h2>{{ post.title }}</h2>
+        {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+      </div>
+    </a>
+  </li>
+{% endfor %}
+</ul>
