@@ -123,3 +123,4 @@ main + .site-footer{margin-top:0}
 .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
 .gallery figcaption{text-align:left;font-size:.82rem;margin-top:.35rem}
 @media (min-width:900px){.post:has(.gallery){max-width:960px}}
+.site-footer .footer-note{margin-left:auto;text-align:right}
