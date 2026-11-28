@@ -116,3 +116,10 @@ figure{margin:1.8rem 0}figure img{max-width:100%;height:auto;border-radius:12px;
 .site-footer{max-width:1120px;margin:0 auto;padding:28px 16px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.88rem;color:var(--muted)}
 @media (min-width:900px){.site-footer{padding:32px 32px 48px}}
 main + .site-footer{margin-top:0}
+
+/* photo galleries */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:1.6rem 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.gallery figcaption{text-align:left;font-size:.82rem;margin-top:.35rem}
+@media (min-width:900px){.post:has(.gallery){max-width:960px}}

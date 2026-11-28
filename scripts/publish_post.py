@@ -83,6 +83,14 @@ def clean_sources(items):
     return out
 
 
+def gallery_item(src, caption):
+    cap = html.escape(caption or "")
+    out = f'<figure><a href="{src}"><img src="{src}" alt="{cap or "Photo"}" loading="lazy"></a>'
+    if cap:
+        out += f"<figcaption>{cap}</figcaption>"
+    return out + "</figure>"
+
+
 def existing_files(slug):
     return glob.glob(os.path.join(REPO, "_posts", f"*-{slug}.md"))
 
@@ -121,14 +129,19 @@ def write(post, photo_dir):
     # spread the remaining photos evenly between paragraphs
     blocks = []
     slots = {}
-    if rest:
+    if post.get("kind") == "gallery":
+        blocks.extend(paras)
+        if rest:
+            blocks.append('<div class="gallery">' + "".join(gallery_item(*ph) for ph in rest) + "</div>")
+        rest = []
+    elif rest:
         n = max(len(paras), 1)
         for k, ph in enumerate(rest):
             after = round((k + 1) * n / (len(rest) + 1)) if paras else 0
             slots.setdefault(after, []).append(ph)
     blocks.extend(figure(*ph) for ph in slots.get(0, []))
     carry = []
-    for i, p in enumerate(paras, start=1):
+    for i, p in enumerate(paras if post.get("kind") != "gallery" else [], start=1):
         blocks.append(p)
         carry += slots.get(i, [])
         if carry and not re.match(r"#{1,6}\s", p):
@@ -152,6 +165,8 @@ def write(post, photo_dir):
     if summary:
         fm.append(f"summary: {json.dumps(summary)}")
         fm.append(f"description: {json.dumps(summary)}")
+    if post.get("kind") == "gallery":
+        fm.append("gallery: true")
     topic = post.get("topic")
     if topic in ("health", "kitchen", "family"):
         fm.append(f"topic: {topic}")
