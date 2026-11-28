@@ -1,5 +1,5 @@
 title: On Health and Life
-description: Thoughts, stories and photos about health and life.
+description: Nurse-tested health tips, natural remedies, homemade food and family life.
 url: "https://onhealthandlife.com"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
@@ -14,3 +14,17 @@ plugins:
 exclude:
   - README.md
   - scripts/
+
+# About the writer (shown in the footer and on the About page). Leave name blank until known.
+author_name: ""
+author_role: "RN · Nurse practitioner student"
+topics:
+  - key: health
+    name: Health
+    blurb: Nurse-tested tips, natural remedies and practical ways to stay well.
+  - key: kitchen
+    name: Kitchen
+    blurb: Sourdough, homemade staples and wholesome family recipes.
+  - key: family
+    name: Family
+    blurb: Updates, milestones and the little wins worth celebrating.

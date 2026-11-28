@@ -1,20 +1,43 @@
 ---
 layout: default
 ---
-{% if site.posts.size == 0 %}
-<p class="empty">The first post is coming soon.</p>
+{% assign latest = site.posts.first %}
+<section class="hero wrap-wide">
+  {% if latest %}
+  <a class="hero-img" href="{{ latest.url | relative_url }}">{% if latest.cover %}<img src="{{ latest.cover | relative_url }}" alt="{{ latest.cover_caption | default: latest.title | escape }}">{% endif %}</a>
+  <div class="hero-text">
+    <span class="kicker">{% if latest.topic %}{% include topic-name.html key=latest.topic %} · {% endif %}Latest post</span>
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+    {% if latest.summary %}<p>{{ latest.summary }}</p>{% endif %}
+    <a class="btn" href="{{ latest.url | relative_url }}">Read more</a>
+  </div>
+  {% else %}
+  <div class="hero-img hero-img-empty" aria-hidden="true"></div>
+  <div class="hero-text">
+    <span class="kicker">Welcome</span>
+    <h1>Health, home cooking and family life</h1>
+    <p>Practical health tips and natural remedies from a nurse, real food made from scratch, and news from our family. The first post is coming soon.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="topic-cards wrap-wide">
+  {% for t in site.topics %}
+  <a class="topic-card" href="{{ '/' | append: t.key | append: '/' | relative_url }}">
+    {% include icon.html name=t.key %}
+    <span class="topic-card-name">{{ t.name }}</span>
+    <span class="topic-card-blurb">{{ t.blurb }}</span>
+  </a>
+  {% endfor %}
+</section>
+
+{% if site.posts.size > 1 %}
+<section class="wrap-wide recent">
+  <h2 class="section-title">Recent posts</h2>
+  <div class="grid">
+    {% for post in site.posts offset: 1 limit: 6 %}{% include card.html post=post %}{% endfor %}
+  </div>
+</section>
 {% endif %}
-<ul class="post-list">
-{% for post in site.posts %}
-  <li class="post-card">
-    <a href="{{ post.url | relative_url }}">
-      {% if post.thumb %}<img class="thumb" src="{{ post.thumb | relative_url }}" alt="" loading="lazy">{% endif %}
-      <div class="card-text">
-        <p class="post-date">{{ post.date | date: '%B %-d, %Y' }}</p>
-        <h2>{{ post.title }}</h2>
-        {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
-      </div>
-    </a>
-  </li>
-{% endfor %}
-</ul>
+
+<div class="wrap-wide">{% include az-band.html %}</div>

@@ -1,0 +1,61 @@
+---
+layout: default
+title: A–Z Index
+permalink: /a-z/
+description: Every remedy, recipe and health topic on the blog, in alphabetical order.
+---
+{% assign alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+{% assign entries = "" | split: "" %}
+{% for post in site.posts %}
+  {% assign terms = post.index_terms %}
+  {% if terms == nil or terms.size == 0 %}
+    {% if post.topic == "family" %}{% continue %}{% endif %}
+    {% assign terms = post.title | split: "|||" %}
+  {% endif %}
+  {% for term in terms %}
+    {% assign tt = term | strip %}
+    {% if tt == "" %}{% continue %}{% endif %}
+    {% capture e %}{{ tt }}|||{{ post.url }}|||{{ post.topic }}{% endcapture %}
+    {% assign entries = entries | push: e %}
+  {% endfor %}
+{% endfor %}
+{% assign entries = entries | sort_natural %}
+{% assign have = "" %}
+{% assign current = "" %}
+{% capture groups %}{% for e in entries %}{% assign parts = e | split: "|||" %}{% assign letter = parts[0] | slice: 0 | upcase %}{% unless alpha contains letter %}{% assign letter = "#" %}{% endunless %}{% if letter != current %}{% unless forloop.first %}</ul></section>{% endunless %}{% assign have = have | append: letter %}{% assign current = letter %}<section class="az-group" id="letter-{% if letter == '#' %}0{% else %}{{ letter }}{% endif %}"><h2>{{ letter }}</h2><ul>{% endif %}<li><a href="{{ parts[1] | relative_url }}"><span class="az-name">{{ parts[0] | escape }}</span>{% assign pk = parts[2] %}{% if pk %}<span class="tag tag-{{ pk }}">{% include topic-name.html key=pk %}</span>{% endif %}</a></li>{% if forloop.last %}</ul></section>{% endif %}{% endfor %}{% endcapture %}
+
+<section class="wrap-wide page-head">
+  <h1>A–Z Index</h1>
+  <p>Every remedy, recipe and health topic on the blog, in alphabetical order. Type to filter, or jump to a letter.</p>
+  <label class="search-box" for="az-search">{% include icon.html name="search" %}<input id="az-search" type="search" placeholder="Search remedies, recipes, topics…" autocomplete="off"></label>
+  <nav class="letter-bar" aria-label="Jump to letter">
+    {% assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
+    {% for l in letters %}{% if have contains l %}<a href="#letter-{{ l }}">{{ l }}</a>{% else %}<span aria-disabled="true">{{ l }}</span>{% endif %}{% endfor %}
+  </nav>
+</section>
+<section class="wrap-wide">
+  {% if entries.size == 0 %}
+  <p class="empty">The index fills itself in as posts go up. Check back soon.</p>
+  {% else %}
+  <div class="az-groups" id="az-groups">{{ groups }}</div>
+  <p class="empty" id="az-none" hidden>Nothing matches that yet. Try another word, or <a href="{{ '/search/' | relative_url }}">search every post</a>.</p>
+  {% endif %}
+</section>
+<script>
+(function(){
+  var input = document.getElementById('az-search'), box = document.getElementById('az-groups');
+  if (!input || !box) return;
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase(), any = false;
+    box.querySelectorAll('.az-group').forEach(function(g){
+      var shown = 0;
+      g.querySelectorAll('li').forEach(function(li){
+        var ok = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+        li.hidden = !ok; if (ok) shown++;
+      });
+      g.hidden = shown === 0; if (shown) any = true;
+    });
+    document.getElementById('az-none').hidden = any;
+  });
+})();
+</script>

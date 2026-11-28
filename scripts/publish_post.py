@@ -54,6 +54,35 @@ def figure(src, caption):
     return out + "</figure>"
 
 
+URL_RE = re.compile(r'(?<![("<\[])\bhttps?://[^\s<>()\[\]]+[^\s<>()\[\].,;:!?\'"]')
+
+
+def render_para(text):
+    """Escape her text for HTML, turning bare web addresses into links."""
+    out, last = [], 0
+    for m in URL_RE.finditer(text):
+        out.append(html.escape(text[last:m.start()], quote=False))
+        url = m.group(0)
+        out.append(f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(url, quote=False)}</a>')
+        last = m.end()
+    out.append(html.escape(text[last:], quote=False))
+    return "".join(out)
+
+
+def clean_sources(items):
+    out = []
+    for s in items or []:
+        url = (s.get("url") or "").strip()
+        if not re.match(r"^https?://", url):
+            if re.match(r"^[\w-]+(\.[\w-]+)+(/|$)", url):
+                url = "https://" + url
+            else:
+                continue
+        label = (s.get("label") or "").strip() or re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+        out.append({"label": label[:120], "url": url})
+    return out
+
+
 def existing_files(slug):
     return glob.glob(os.path.join(REPO, "_posts", f"*-{slug}.md"))
 
@@ -86,7 +115,7 @@ def write(post, photo_dir):
         shutil.copyfile(path, os.path.join(img_dir, name))
         srcs.append((f"/images/{slug}/{name}", ph.get("caption") or ""))
 
-    paras = [html.escape(p.strip(), quote=False) for p in re.split(r"\n\s*\n", body) if p.strip()]
+    paras = [render_para(p.strip()) for p in re.split(r"\n\s*\n", body) if p.strip()]
     cover = srcs[0] if srcs else None
     rest = srcs[1:]
     # spread the remaining photos evenly between paragraphs
@@ -98,11 +127,24 @@ def write(post, photo_dir):
             after = round((k + 1) * n / (len(rest) + 1)) if paras else 0
             slots.setdefault(after, []).append(ph)
     blocks.extend(figure(*ph) for ph in slots.get(0, []))
+    carry = []
     for i, p in enumerate(paras, start=1):
         blocks.append(p)
-        blocks.extend(figure(*ph) for ph in slots.get(i, []))
+        carry += slots.get(i, [])
+        if carry and not re.match(r"#{1,6}\s", p):
+            blocks.extend(figure(*ph) for ph in carry)
+            carry = []
+    blocks.extend(figure(*ph) for ph in carry)
 
-    plain = re.sub(r"\s+", " ", body).strip()
+    lines = []
+    for ln in body.split("\n"):
+        ln = re.sub(r"^\s*(#{1,6}\s+|[-*+]\s+|\d+[.)]\s+|>\s*)", "", ln).strip()
+        if ln and not re.search(r"[.!?:;,…]$", ln):
+            ln += "."
+        lines.append(ln)
+    plain = " ".join(lines)
+    plain = re.sub(r"\*\*|__|https?://\S+", "", plain)
+    plain = re.sub(r"\s+", " ", plain).strip()
     summary = plain[:180].rsplit(" ", 1)[0] + "…" if len(plain) > 180 else plain
     fm = ["---", "layout: post", f"title: {json.dumps(title)}", f"date: {date} {stamp or '08:00:00'} -0600"]
     if cover:
@@ -110,6 +152,18 @@ def write(post, photo_dir):
     if summary:
         fm.append(f"summary: {json.dumps(summary)}")
         fm.append(f"description: {json.dumps(summary)}")
+    topic = post.get("topic")
+    if topic in ("health", "kitchen", "family"):
+        fm.append(f"topic: {topic}")
+    terms = [t.strip() for t in (post.get("indexTerms") or []) if isinstance(t, str) and t.strip()]
+    if terms:
+        fm.append("index_terms: " + json.dumps(terms[:20]))
+    sources = clean_sources(post.get("sources"))
+    if sources:
+        fm.append("sources:")
+        for src in sources:
+            fm.append(f"  - label: {json.dumps(src['label'])}")
+            fm.append(f"    url: {json.dumps(src['url'])}")
     fm.append("---")
     path = os.path.join(REPO, "_posts", f"{date}-{slug}.md")
     with open(path, "w", encoding="utf-8") as f:

@@ -7,19 +7,27 @@
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-tagline">{{ site.description }}</p>
+    <div class="site-header-inner">
+      <a class="site-title" href="{{ '/' | relative_url }}">On Health <span class="amp">&amp;</span> Life</a>
+      <nav class="site-nav" aria-label="Main">
+        {% for t in site.topics %}<a href="{{ '/' | append: t.key | append: '/' | relative_url }}"{% if page.topic_page == t.key %} aria-current="page"{% endif %}>{{ t.name }}</a>{% endfor %}
+        <a href="{{ '/a-z/' | relative_url }}"{% if page.url == '/a-z/' %} aria-current="page"{% endif %}>A–Z Index</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <a class="search-pill" href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>{% include icon.html name="search" %}Search</a>
+      </nav>
+    </div>
   </header>
-  <main class="wrap">
+  <main>
     {{ content }}
   </main>
   <footer class="site-footer">
-    <p>&copy; {{ 'now' | date: '%Y' }} {{ site.title }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    <span>{% if site.author_name != "" %}Written by {{ site.author_name }}, {{ site.author_role }}{% else %}Written by a registered nurse and nurse practitioner student{% endif %} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+    <span>Health information here is educational, not medical advice.</span>
   </footer>
 </body>
 </html>

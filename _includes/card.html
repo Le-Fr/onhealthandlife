@@ -1,0 +1,7 @@
+{% assign p = include.post %}
+<a class="card" href="{{ p.url | relative_url }}">
+  {% if p.thumb %}<img class="card-img" src="{{ p.thumb | relative_url }}" alt="" loading="lazy">{% else %}<span class="card-img card-img-empty topic-bg-{{ p.topic | default: 'none' }}" aria-hidden="true"></span>{% endif %}
+  {% if p.topic %}<span class="kicker">{% include topic-name.html key=p.topic %}</span>{% endif %}
+  <span class="card-title">{{ p.title }}</span>
+  {% if p.summary %}<span class="card-summary">{{ p.summary }}</span>{% endif %}
+</a>

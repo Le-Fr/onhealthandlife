@@ -1,0 +1,1 @@
+{% assign _t = site.topics | where: "key", include.key | first %}{% if _t %}{{ _t.name }}{% endif %}

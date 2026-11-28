@@ -1,7 +1,8 @@
 # Hourly sync: Writing Desk → onhealthandlife.com
 
 The Writing Desk app (https://claude.ai/artifact/JzojvRyrUT54mCR2rv5Ynv) stores posts in its
-database collection `posts`. Each document: `title`, `body`, `photos` ([{id, caption}], ids are
+database collection `posts`. Each document: `title`, `body`, `topic` (health/kitchen/family),
+`indexTerms` (A–Z entries), `sources` ([{label, url}]), `photos` ([{id, caption}], ids are
 artifact asset ids), `status`, timestamps, and after a first publish `slug`, `liveDate`,
 `liveStamp`, `liveUrl`.
 

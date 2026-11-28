@@ -1,12 +1,22 @@
 ---
 layout: default
 ---
-<article class="post">
-  <p class="post-date">{{ page.date | date: '%B %-d, %Y' }}</p>
+<article class="post wrap">
+  <p class="post-meta">{% if page.topic %}<a class="kicker" href="{{ '/' | append: page.topic | append: '/' | relative_url }}">{% include topic-name.html key=page.topic %}</a> · {% endif %}{{ page.date | date: '%B %-d, %Y' }}</p>
   <h1 class="post-title">{{ page.title }}</h1>
   {% if page.cover %}<figure class="post-cover"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_caption | default: page.title | escape }}">{% if page.cover_caption and page.cover_caption != "" %}<figcaption>{{ page.cover_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="post-body">
     {{ content }}
   </div>
-  <p class="back"><a href="{{ '/' | relative_url }}">&larr; All posts</a></p>
+  {% if page.sources and page.sources.size > 0 %}
+  <section class="sources">
+    <h2>Sources and links</h2>
+    <ul>{% for s in page.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label | default: s.url | escape }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if page.index_terms and page.index_terms.size > 0 %}
+  <p class="in-index">In the A–Z index: {% for term in page.index_terms %}{% assign l = term | slice: 0 | upcase %}<a href="{{ '/a-z/' | relative_url }}#letter-{{ l }}">{{ term | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  {% endif %}
+  {% if page.topic == "health" %}<p class="disclaimer">This post is for general education and isn't medical advice. Check with your own doctor or nurse practitioner before starting a new remedy, especially for children, during pregnancy, or alongside other medicines.</p>{% endif %}
+  <p class="back"><a href="{% if page.topic %}{{ '/' | append: page.topic | append: '/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">&larr; More {% if page.topic %}{% include topic-name.html key=page.topic %} posts{% else %}posts{% endif %}</a></p>
 </article>

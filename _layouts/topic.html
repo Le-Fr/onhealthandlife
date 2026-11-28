@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign t = site.topics | where: "key", page.topic_page | first %}
+{% assign list = site.posts | where: "topic", page.topic_page %}
+<section class="wrap-wide page-head">
+  <span class="topic-icon">{% include icon.html name=t.key %}</span>
+  <h1>{{ t.name }}</h1>
+  <p>{{ t.blurb }}</p>
+</section>
+<section class="wrap-wide">
+  {% if list.size == 0 %}
+  <p class="empty">No {{ t.name | downcase }} posts yet. Check back soon.</p>
+  {% else %}
+  <div class="grid">{% for post in list %}{% include card.html post=post %}{% endfor %}</div>
+  {% endif %}
+</section>
+<div class="wrap-wide">{% include az-band.html %}</div>

@@ -1,0 +1,10 @@
+<section class="az-band">
+  <div>
+    <h2>Looking for something?</h2>
+    <p>Every remedy, recipe and topic, A to Z.</p>
+  </div>
+  <nav class="az-band-letters" aria-label="A to Z index">
+    {% assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
+    {% for l in letters %}<a href="{{ '/a-z/' | relative_url }}#letter-{{ l }}">{{ l }}</a>{% endfor %}
+  </nav>
+</section>
